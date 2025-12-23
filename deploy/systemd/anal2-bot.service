@@ -1,0 +1,29 @@
+[Unit]
+Description=Anal2 Telegram Bot (aiogram)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=anal2
+Group=anal2
+WorkingDirectory=/opt/anal2
+
+# Use `.env` in project root (see env.example)
+EnvironmentFile=/opt/anal2/.env
+
+ExecStart=/opt/anal2/venv/bin/python /opt/anal2/run_bot.py
+Restart=always
+RestartSec=3
+
+# Hardening (safe defaults)
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+
+# Allow writing runtime outputs
+ReadWritePaths=/opt/anal2/logs /opt/anal2/out
+
+[Install]
+WantedBy=multi-user.target

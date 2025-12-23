@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.Python
+env/
+venv/
+.venv/
+
+# IDE/Editor
+.vscode/
+.idea/
+
+# Env & config secrets
+.env
+
+# Outputs
+out/
+logs/
+
+# OS
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+

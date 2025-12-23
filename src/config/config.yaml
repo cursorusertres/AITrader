@@ -1,0 +1,88 @@
+app:
+  timezone: "Europe/Moscow"  # можно менять
+  drafts_channel: "@testforanal"
+
+schedule:
+  # время публикаций в формате HH:MM (таймзона см. выше)
+  slots:
+    - "09:55"
+    - "16:10"
+    - "20:55"
+
+markets:
+  exchanges_priority:
+    - "bybit"
+    - "mexc"
+  pairs_static:
+    - "BTCUSDT"
+    - "ETHUSDT"
+  altcoins:
+    max_count: 2
+    min_volume_usdt_24h: 10000000
+    min_price_usdt: 0.01
+
+charts:
+  theme: "dark"
+  renderer: "tv_lightweight"
+  width: 1280
+  height: 720
+  timeframes: ["1d", "4h", "1h", "15m"]
+
+news:
+  sources:
+    - name: "CryptoPanicRSS"
+      url: "https://cryptopanic.com/rss/"
+    - name: "CoinDesk"
+      url: "https://www.coindesk.com/arc/outboundfeeds/rss/"
+    - name: "CoinTelegraph"
+      url: "https://cointelegraph.com/rss"
+    - name: "CryptoSlate"
+      url: "https://cryptoslate.com/feed/"
+
+signals:
+  enabled: false  # Автопоиск отключен, но кнопка работает
+  base_deposit_usdt: 1000
+  position_pct: 10
+  leverage: 50
+  watchlist:
+    max_pairs: 50  # Увеличено для большего охвата топ-монет
+    min_volume_24h_usdt: 5000000
+  multi_timeframes:
+    primary: "1h"
+    confirmations: ["15m", "4h", "1d"]  # Добавлен дневной таймфрейм для фундаментального анализа
+  scheduling:
+    scan_interval_minutes: 5
+    us_open_times_utc: ["13:30", "14:30"]
+  thresholds:
+    min_rr: 1.5        # R:R минимум 1.5 для качественных сделок
+    min_tp_pct: 0.6    # 60% профита минимум с учетом плеча 50x
+    min_confidence: 35  # Минимальный порог уверенности
+  data:
+    cache_days: 90
+    news_channel: "@crypto_hd"
+    telegram_keywords:
+      - "market_headlines"
+      - "cryptohd"
+      - "crypto_headlines"
+      - "sec"
+      - "etf"
+      - "pump"
+      - "dump"
+      - "listing"
+      - "hack"
+    coinalyze_api_key_env: "COINALYZE_API_KEY"
+    cryptopanic_api_key_env: "CRYPTOPANIC_API_KEY"
+  features:
+    use_macd_bb_modifiers: true
+    use_vwap: true
+    use_fear_greed: true
+    use_liquidations_ws: true
+    news_llm_enabled: true
+    news_llm_top_n: 12
+    news_use_telegram: true
+    tp2_enabled: false
+  market_shock:
+    price_change_pct: 3.5
+    lookback_minutes: 15
+    volume_spike_multiplier: 2.2
+

@@ -1,0 +1,72 @@
+2025-10-23 12:34:11,960 [INFO] __main__: ==================================================
+2025-10-23 12:34:11,960 [INFO] __main__: Crypto Market Analysis Bot Starting
+2025-10-23 12:34:11,960 [INFO] __main__: ==================================================
+2025-10-23 12:34:11,960 [INFO] __main__: Running test overview...
+2025-10-23 12:34:12,155 [ERROR] root: Fatal error: DataFrame constructor not properly called!
+Traceback (most recent call last):
+  File "C:\Users\BeGraphics\Desktop\Папочная\anal\main.py", line 117, in <module>
+    asyncio.run(main())
+  File "C:\Users\BeGraphics\AppData\Local\Programs\Python\Python311\Lib\asyncio\runners.py", line 190, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "C:\Users\BeGraphics\AppData\Local\Programs\Python\Python311\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\BeGraphics\AppData\Local\Programs\Python\Python311\Lib\asyncio\base_events.py", line 654, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "C:\Users\BeGraphics\Desktop\Папочная\anal\main.py", line 52, in main
+    await run_daily_overview()
+  File "C:\Users\BeGraphics\Desktop\Папочная\anal\src\bot\daily_overview.py", line 181, in run_daily_overview
+    summary = await generator.generate_market_summary()
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\BeGraphics\Desktop\Папочная\anal\src\bot\daily_overview.py", line 138, in generate_market_summary
+    df = ohlcv_to_dataframe(ohlcv)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\BeGraphics\Desktop\Папочная\anal\src\charts\plot.py", line 16, in ohlcv_to_dataframe
+    df = pd.DataFrame(ohlcv, columns=["time", "open", "high", "low", "close", "volume"])  # type: ignore
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\BeGraphics\AppData\Local\Programs\Python\Python311\Lib\site-packages\pandas\core\frame.py", line 886, in __init__
+    raise ValueError("DataFrame constructor not properly called!")
+ValueError: DataFrame constructor not properly called!
+2025-10-23 12:35:39,326 [INFO] __main__: ==================================================
+2025-10-23 12:35:39,326 [INFO] __main__: Crypto Market Analysis Bot Starting
+2025-10-23 12:35:39,326 [INFO] __main__: ==================================================
+2025-10-23 12:35:39,326 [INFO] __main__: Running test overview...
+2025-10-23 12:35:45,515 [ERROR] root: Fatal error: build_watchlist() missing 1 required positional argument: 'cfg'
+Traceback (most recent call last):
+  File "C:\Users\BeGraphics\Desktop\Папочная\anal\main.py", line 117, in <module>
+    asyncio.run(main())
+  File "C:\Users\BeGraphics\AppData\Local\Programs\Python\Python311\Lib\asyncio\runners.py", line 190, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "C:\Users\BeGraphics\AppData\Local\Programs\Python\Python311\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\BeGraphics\AppData\Local\Programs\Python\Python311\Lib\asyncio\base_events.py", line 654, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "C:\Users\BeGraphics\Desktop\Папочная\anal\main.py", line 52, in main
+    await run_daily_overview()
+  File "C:\Users\BeGraphics\Desktop\Папочная\anal\src\bot\daily_overview.py", line 190, in run_daily_overview
+    await generator.generate_full_overview()
+  File "C:\Users\BeGraphics\Desktop\Папочная\anal\src\bot\daily_overview.py", line 92, in generate_full_overview
+    watchlist = build_watchlist()
+                ^^^^^^^^^^^^^^^^^
+TypeError: build_watchlist() missing 1 required positional argument: 'cfg'
+2025-10-23 12:35:45,575 [ERROR] asyncio: Unclosed client session
+client_session: <aiohttp.client.ClientSession object at 0x0000025F33ACBB50>
+2025-10-23 12:35:45,575 [ERROR] asyncio: Unclosed connector
+connections: ['[(<aiohttp.client_proto.ResponseHandler object at 0x0000025F3318A2E0>, 1029965.671)]']
+connector: <aiohttp.connector.TCPConnector object at 0x0000025F32C09850>
+2025-10-23 12:36:27,775 [INFO] __main__: ==================================================
+2025-10-23 12:36:27,775 [INFO] __main__: Crypto Market Analysis Bot Starting
+2025-10-23 12:36:27,775 [INFO] __main__: ==================================================
+2025-10-23 12:36:27,775 [INFO] __main__: Running test overview...
+2025-10-23 12:36:35,157 [INFO] src.bot.daily_overview: Generating overview for: ['BTCUSDT', 'ETHUSDT', 'ZBTUSDT', 'SOLUSDT']
+2025-10-23 12:36:36,128 [INFO] src.bot.daily_overview: Generating post for BTCUSDT
+2025-10-23 12:36:44,696 [INFO] src.bot.daily_overview: Generating post for ETHUSDT
+2025-10-23 12:36:52,791 [INFO] src.bot.daily_overview: Generating post for ZBTUSDT
+2025-10-23 12:36:55,602 [ERROR] src.bot.daily_overview: Error generating post for ZBTUSDT: zero-size array to reduction operation maximum which has no identity
+2025-10-23 12:36:55,602 [INFO] src.bot.daily_overview: Generating post for SOLUSDT
+2025-10-23 12:37:03,253 [INFO] __main__: Bot stopped
